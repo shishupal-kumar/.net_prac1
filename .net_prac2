@@ -1,0 +1,84 @@
+
+
+using System;
+
+// Interface
+interface IPayroll
+{
+    double CalculateSalary();
+}
+
+// Base Class
+class Employee
+{
+    protected int empId;
+    protected string name;
+
+    public Employee(int empId, string name)
+    {
+        this.empId = empId;
+        this.name = name;
+    }
+
+    public void Display()
+    {
+        Console.WriteLine("Employee ID : " + empId);
+        Console.WriteLine("Employee Name : " + name);
+    }
+}
+
+// Full-Time Employee
+class FullTimeEmployee : Employee, IPayroll
+{
+    private double monthlySalary;
+
+    public FullTimeEmployee(int empId, string name, double monthlySalary)
+        : base(empId, name)
+    {
+        this.monthlySalary = monthlySalary;
+    }
+
+    public double CalculateSalary()
+    {
+        return monthlySalary;
+    }
+}
+
+// Part-Time Employee
+class PartTimeEmployee : Employee, IPayroll
+{
+    private int hoursWorked;
+    private double hourlyRate;
+
+    public PartTimeEmployee(int empId, string name, int hoursWorked, double hourlyRate)
+        : base(empId, name)
+    {
+        this.hoursWorked = hoursWorked;
+        this.hourlyRate = hourlyRate;
+    }
+
+    public double CalculateSalary()
+    {
+        return hoursWorked * hourlyRate;
+    }
+}
+
+// Main
+class Program
+{
+    static void Main()
+    {
+        IPayroll p1 = new FullTimeEmployee(101, "Rahul", 50000);
+        IPayroll p2 = new PartTimeEmployee(102, "Priya", 80, 300);
+
+        ((Employee)p1).Display();
+        Console.WriteLine("Salary : " + p1.CalculateSalary());
+
+        Console.WriteLine();
+
+        ((Employee)p2).Display();
+        Console.WriteLine("Salary : " + p2.CalculateSalary());
+
+        Console.ReadKey();
+    }
+}
